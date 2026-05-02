@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBERPSYCH - Password Forensic Auditor v2.7</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="terminal-container">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="header-content">
+                <h1 class="glitch" data-text="CYBERPSYCH">CYBERPSYCH</h1>
+                <p class="subtitle">PASSWORD FORENSIC AUDITOR v2.7</p>
+                <div class="session-id">SESSION: <span id="sessionId"></span></div>
+            </div>
+            <div class="header-glow"></div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="content-wrapper">
+            <!-- INPUT PANEL -->
+            <div class="input-panel">
+                <div class="panel-header">
+                    <span class="panel-title">⚙️ INPUT TERMINAL</span>
+                    <div class="panel-dots">
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+                
+                <div class="panel-body">
+                    <div class="input-group">
+                        <label for="passwordInput" class="input-label">Enter Password for Analysis:</label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="password" 
+                                id="passwordInput" 
+                                class="password-input" 
+                                placeholder="Type your password here..."
+                                spellcheck="false"
+                            >
+                            <button id="toggleBtn" class="toggle-btn" title="Toggle password visibility">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="character-count">
+                        <span>Characters: <span id="charCount">0</span></span>
+                        <span class="separator">|</span>
+                        <span>Entropy: <span id="entropyCount">0.00</span> bits</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ANALYSIS PANELS -->
+            <div class="analysis-grid">
+                <!-- STRENGTH METER PANEL -->
+                <div class="strength-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">📊 STRENGTH ANALYSIS</span>
+                        <div class="panel-dots">
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="panel-body">
+                        <div class="strength-display">
+                            <div class="strength-score" id="strengthScore">0</div>
+                            <span class="strength-label" id="strengthLabel">UNKNOWN</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="progressBar"></div>
+                        </div>
+                        <div class="strength-text" id="strengthText">Enter a password to analyze</div>
+                    </div>
+                </div>
+
+                <!-- FORENSIC METRICS PANEL -->
+                <div class="metrics-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">🔬 FORENSIC METRICS</span>
+                        <div class="panel-dots">
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="panel-body">
+                        <div class="metric-row">
+                            <span class="metric-label">Length</span>
+                            <div class="metric-bar-container">
+                                <div class="metric-bar" id="lengthBar"></div>
+                            </div>
+                            <span class="metric-value" id="lengthValue">0</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Uppercase</span>
+                            <div class="metric-bar-container">
+                                <div class="metric-bar" id="uppercaseBar"></div>
+                            </div>
+                            <span class="metric-value" id="uppercaseValue">0</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Lowercase</span>
+                            <div class="metric-bar-container">
+                                <div class="metric-bar" id="lowercaseBar"></div>
+                            </div>
+                            <span class="metric-value" id="lowercaseValue">0</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Numbers</span>
+                            <div class="metric-bar-container">
+                                <div class="metric-bar" id="numbersBar"></div>
+                            </div>
+                            <span class="metric-value" id="numbersValue">0</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Special Chars</span>
+                            <div class="metric-bar-container">
+                                <div class="metric-bar" id="specialBar"></div>
+                            </div>
+                            <span class="metric-value" id="specialValue">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VULNERABILITIES PANEL -->
+                <div class="vulnerabilities-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">⚠️ VULNERABILITIES</span>
+                        <div class="panel-dots">
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="panel-body">
+                        <div id="vulnerabilitiesList" class="vulnerabilities-list">
+                            <span class="placeholder">Awaiting input...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CRACK TIME PANEL -->
+                <div class="crack-time-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">⏱️ CRACK TIME ESTIMATION</span>
+                        <div class="panel-dots">
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="panel-body">
+                        <div class="crack-time-display">
+                            <div class="crack-time-value" id="crackTime">∞</div>
+                            <div class="crack-time-label">Based on GPU attacks (1B guesses/sec)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RECOMMENDATIONS PANEL -->
+                <div class="recommendations-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">💡 RECOMMENDATIONS</span>
+                        <div class="panel-dots">
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="panel-body">
+                        <div id="recommendationsList" class="recommendations-list">
+                            <span class="placeholder">Recommendations will appear here</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <p>🔐 100% Client-Side Analysis | No Data Transmission | Complete Privacy</p>
+            <p>CYBERPSYCH v2.7 • Built with Copilot • Stay Secure, Stay Anonymous</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
